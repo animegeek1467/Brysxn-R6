@@ -1,0 +1,140 @@
+BRYSXN R6 UTILITIES   /   2.0   /   December 20, 2026
+=====================================================
+
+Use this upgrade for the existing Brysxn R6 Discord server only.
+Its installation record contains 38 room and category IDs, 8 role IDs
+and 10 starter message IDs from setup. No bot token is in the ZIP.
+Keep the ZIP private. You do not need to rerun the original installer.
+
+WINDOWS   /   FIRST RUN
+-----------------------
+
+1. Extract the entire ZIP to a folder you will keep. Node.js 24 is
+   already installed on Stephen's PC. No npm install is needed.
+2. Stop the original bot window with Ctrl+C if it is still running.
+   Run only one live instance. Leave the existing Discord bot installed.
+3. To review the seven old channels, use Review_Old_Channels.cmd BEFORE
+   starting the new bot. The steps below explain the permanent deletion.
+   You can skip cleanup and come back to it later.
+4. Open Run_Bot.cmd. Enter the existing Brysxn R6 Utilities bot token at
+   the hidden prompt and type RUN. Never paste the token into chat.
+5. Keep that window open. The first run registers the five commands,
+   creates missing cosmetic level roles and adds one XP panel in bot-cmds.
+   It does not reinstall the server, change old posts or delete old rooms.
+6. In Server Settings > Roles put the bot above its self-assignable and
+   level roles. Keep Administrator off. Keep all privileged intents off.
+   The application’s Interactions Endpoint URL should be empty so the
+   running bot receives button clicks and slash commands.
+
+CLEANUP   /   PERMANENT AND OPTIONAL
+-----------------------------------
+
+Review_Old_Channels.cmd connects to Discord using the dedicated bot
+token. It prints the live names and IDs of the seven requested targets.
+Rows marked SKIP are excluded. Check the server and every DELETE row,
+including any messages or threads you may want to keep.
+
+Press Enter to cancel. Only type the displayed DELETE confirmation if
+every DELETE row should be permanently removed. There is no backup of
+messages. The preview expires in three minutes. If you only want to
+delete one room, cancel and use the server-owner command below.
+
+The original seven IDs are
+  1575293275122831412
+  1575293275122831413
+  1575629657523621999
+  1575304613190566018
+  1575295356667961446
+  1575295356667961449
+  1575297744568852490
+
+The bot checks IDs instead of relying on names like general or clips.
+Protection covers the installed layout, parent categories, rules and
+system rooms, nonempty categories, active calls and newer rooms. A
+changed room is skipped. After an interruption, review the list again.
+If a room is the current system channel, first pick its replacement in
+Discord's server settings if the owner wants to retire it. A category
+that had child rooms needs a fresh review after it becomes empty.
+
+When the worker is online, the server owner can instead use /old-channels
+in bot-cmds. First run it without arguments, then select one approved
+channel. Check the preview and confirm within 90 seconds, or cancel.
+The hosted worker never performs old-channel cleanup at startup.
+
+LIVE FEATURES
+-------------
+
+• In bot-cmds, use /rank, /leaderboard or /levels. Results and button
+  replies are private. Level-up posts stay in bot-cmds with no pings.
+• /server-check is for server managers. It checks recorded IDs, basic
+  permissions, room placement and the three button panels. It does not
+  edit anything. Check the original rules channel and its wording by hand.
+• Chat earns 15 XP once per minute across general, hype-proof, design
+  submissions, skins, setups, cats, cars, emotes, clips, wall and LFG.
+  Bots, webhooks, commands, counting and support do not earn XP.
+  No message content is requested or saved.
+• Public voice earns 5 XP per five qualifying minute checks. At least two
+  unmuted and undeafened human members must share a room. Public rooms
+  are the party room, Ranked, Customs and Lounge. AFK, private and
+  temporary rooms are excluded. Partial minutes reset on disconnect.
+• The first level takes 100 XP. Each next level costs 50 XP more.
+  Cumulative cosmetic roles unlock at 5 Recruit, 10 Operator, 20 Fragger,
+  35 Ace and 50 Champion. Keep the roles free of special permissions.
+  XP starts at zero. The worker does not read old messages.
+• Existing features include auto-roles, vc-controls, Join to Create,
+  automatic empty temporary room cleanup and a 15-minute stats refresh.
+  The count channel stays member-run. Support is a public help channel.
+  No video feed, ticket app or punitive honeypot is added.
+
+CHECK THE SETUP
+---------------
+
+Try /server-check in bot-cmds as a manager. Try /rank, send one message
+in general, then check for 15 XP. Toggle a self-role twice. Join the
+creation call, lock and unlock your room, then leave. Allow 20 seconds
+for empty-room cleanup. Check private calls from an ordinary member's
+account. Check /rank again after a restart to confirm data persists.
+
+SAVE DATA
+---------
+
+The Windows version saves progress and room tracking in data/brysxn.json
+and keeps one previous copy. Keep the data folder when upgrading. Stop the
+bot before moving data or making a private backup. Never commit this folder.
+The installation.json file seeds only an empty installation. It contains
+server IDs, not live XP. Never run a local and a hosted copy together.
+
+OPTIONAL RENDER WORKER
+----------------------
+
+The ZIP is local. It has not created any GitHub branch or Render service.
+
+1. When ready, put the extracted source in a dedicated private Git repo.
+   Keep render.yaml, installation.json and the .mjs files at the root.
+   Exclude the data folder, environment files and tokens. A ZIP by itself
+   in the repo will not start the worker.
+2. In the intended Render workspace, create a new Blueprint and select
+   that repository. Review the proposed single worker and its persistent
+   disk at /var/data. Do not adopt an existing PugX service.
+3. Enter only the dedicated bot token in BRYSXN_BOT_TOKEN on Render.
+   The blueprint supplies the installed server ID and data location.
+   Stop the PC bot before applying. Check logs for the connection message.
+4. If using manual settings, choose Background Worker, one instance,
+   Node.js 24, build command "node --test checks.mjs worker.test.mjs"
+   and start command "node run.mjs". Attach a persistent disk mounted
+   exactly at /var/data. Set BRYSXN_DATA_DIR=/var/data and use the same
+   BRYSXN_BOT_TOKEN. No port or public URL is needed.
+5. If you have earned XP locally, back up the local data before switching.
+   A fresh Render disk starts at zero. Transfer the stopped worker's latest
+   brysxn.json privately to /var/data before relying on the hosted bot.
+   Do not overwrite an active database. Choose one authoritative copy.
+
+Offline validation from this folder
+  node --test checks.mjs worker.test.mjs
+
+Official references
+  https://render.com/docs/background-workers
+  https://render.com/docs/disks
+  https://render.com/docs/blueprint-spec
+  https://docs.discord.com/developers/events/gateway
+  https://docs.discord.com/developers/resources/channel

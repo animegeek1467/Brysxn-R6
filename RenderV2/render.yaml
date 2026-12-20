@@ -1,0 +1,36 @@
+{
+  "services": [
+    {
+      "type": "worker",
+      "name": "brysxn-r6-utilities-1575293273759547492",
+      "runtime": "node",
+      "plan": "0.5c-512mb",
+      "buildCommand": "node --test checks.mjs worker.test.mjs",
+      "startCommand": "node run.mjs",
+      "autoDeployTrigger": "off",
+      "disk": {
+        "name": "brysxn-levels",
+        "mountPath": "/var/data",
+        "sizeGB": 1
+      },
+      "envVars": [
+        {
+          "key": "NODE_VERSION",
+          "value": "24.16.0"
+        },
+        {
+          "key": "BRYSXN_GUILD_ID",
+          "value": "1575293273759547492"
+        },
+        {
+          "key": "BRYSXN_DATA_DIR",
+          "value": "/var/data"
+        },
+        {
+          "key": "BRYSXN_BOT_TOKEN",
+          "sync": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "brysxn-r6-utilities",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test checks.mjs worker.test.mjs",
+    "start": "node run.mjs"
+  }
+}
